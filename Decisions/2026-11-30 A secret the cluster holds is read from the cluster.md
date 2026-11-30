@@ -20,7 +20,7 @@ fnox's `kubernetes` provider reads a Secret through the Kubernetes API, with a k
 
 ## Decision
 
-- A secret the cluster holds is read from the cluster. The repo's `fnox.toml` references the Secret: `{ provider = "k8s", value = "postgres-miroir-app/password" }`. Proton Pass keeps only what lives nowhere else.
+- A secret the cluster holds is read from the cluster. The repo's `fnox.toml` references the Secret: `{ provider = "k8s", value = "postgres-miroir-app/password" }`. On a workstation the kubeconfig is the credential; on a pod, its token. Proton Pass keeps what lives nowhere else, and what must work while the cluster is down or opens it: home-ops' bootstrap and Talos secrets, dotfiles' machine setup, the kubeconfigs.
 - A repo carries references and grants, never a login: `fnox.toml`, `[secrets.fnox]`, and `secrets = [...]` on each task. No pass-cli, no Proton Pass variables, no login task, no `extends`. Each machine brings its credentials: a Kubernetes identity, a Proton Pass session.
 - A repo that still reads Proton Pass (home-ops) depends on the login optionally, with the machine's session when it names one:
 
@@ -29,7 +29,7 @@ fnox's `kubernetes` provider reads a Secret through the Kubernetes API, with a k
   depends = [{ task = "proton:login", args = ["{{ vars.pass_session | default(value='home-ops') }}"], optional = true }]
   ```
 
-- The general Paseo pod gets a Kubernetes identity shaped like the private pod's: a projected one-hour token, `get` on those three Secrets by name, and the API opened in its Cilium policy for that.
+- A pod that runs a repo's tasks gets `get` on the Secrets they read, by name, and nothing more: the general pod on Miroir's three and sento's, through a projected one-hour token shaped like the private pod's and the API opened in its Cilium policy; the private pod on Obsidian's.
 - miroir's operator tasks stay in miroir, now with nothing specific to one machine. The Prefect URL joins `prefect-secret`; the metadata store comes from the CNPG Secret.
 
 | Also considered | Why not |
@@ -47,4 +47,4 @@ fnox's `kubernetes` provider reads a Secret through the Kubernetes API, with a k
 - The Proton Pass copies of these credentials can then be deleted from `Automation General`.
 - The product's `fnox` credential provider keeps its source-token lines in miroir's `fnox.toml`, read with the machine's Proton Pass session, until the provider is removed (HOMEL-174, then an amendment to miroir's decision 011).
 - dotfiles' Proton Pass rule changes: repos depend on `proton:login` optionally and never extend `proton-login`; a secret the cluster holds is not copied into a vault.
-- One pull request per repo: home-ops (the pod's identity, `PREFECT_API_URL` in `prefect-secret`, its own `pass:login`), then miroir, then dotfiles' rule. pipelines and dawarich-regression follow later. The steps are on HOMEL-173.
+- Every repo that read Proton Pass follows it: miroir, sento, dawarich-regression and obsidian-workspace read their cluster-held keys from the cluster, and home-ops, dawarich-regression and obsidian-workspace log in through the optional dependency. The steps and pull requests are on HOMEL-173.
