@@ -13,7 +13,7 @@ created: 2026-11-30T20:00
 
 ## When to use it
 
-Before a repo takes a task, a template, config or a secret from somewhere it does not own: another repo, a git remote, or the machine's own mise config (dotfiles). Each line below was run with mise 2026.11.16 and fnox 1.48.0 in a throwaway `HOME` outside `/home/paseo`, against a local smart-HTTP git server; the [Proton Pass decision](../Decisions/2026-11-30%20Installations%20are%20operated%20from%20the%20environment.md) rests on it.
+Before a repo takes a task, a template, config or a secret from somewhere it does not own: another repo, a git remote, or the machine's own mise config (dotfiles). Each line below was run with mise 2026.11.16 and fnox 1.48.0 in a throwaway `HOME` outside `/home/paseo`, against a local smart-HTTP git server; the [secrets decision](../Decisions/2026-11-30%20A%20secret%20the%20cluster%20holds%20is%20read%20from%20the%20cluster.md) rests on it.
 
 ## What works
 
