@@ -8,7 +8,7 @@ hosted: self
 reviewed: 2026-11-24
 status:
   - active
-summary: Bulk storage, backups and the object store, outside the clusters.
+summary: Bulk storage, backups and the object store, outside the cluster.
 type:
   - platform
 created: 2026-11-24T22:00
@@ -16,7 +16,7 @@ created: 2026-11-24T22:00
 
 # NAS
 
-The box that holds bulk storage and backups, and the object store the clusters back up to.
+The box that holds bulk storage and backups, and the object store the cluster and the edge node back up to.
 
 ## Where its code is
 
