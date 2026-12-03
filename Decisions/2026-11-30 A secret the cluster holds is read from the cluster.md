@@ -29,7 +29,7 @@ fnox's `kubernetes` provider reads a Secret through the Kubernetes API, with a k
   depends = [{ task = "proton:login", args = ["{{ vars.pass_session | default(value='home-ops') }}"], optional = true }]
   ```
 
-- A pod that runs a repo's tasks gets `get` on the Secrets they read, by name, and nothing more: the general pod on Miroir's three and sento's, through a projected one-hour token shaped like the private pod's and the API opened in its Cilium policy.
+- A pod that runs a repo's tasks gets `get` on the Secrets they read, by name, and nothing more: the general pod on Miroir's metadata login, Prefect login and a Secret holding only `MIROIR_SECRET_KEY`, and on sento's, through a projected one-hour token shaped like the private pod's and the API opened in its Cilium policy.
 - miroir's operator tasks stay in miroir, now with nothing specific to one machine. The Prefect URL joins `prefect-secret`; the metadata store comes from the CNPG Secret.
 
 | Also considered | Why not |
@@ -42,7 +42,7 @@ fnox's `kubernetes` provider reads a Secret through the Kubernetes API, with a k
 ## Consequences
 
 - The tasks run where in-cluster names resolve: the Paseo pods. A Mac resolves only the public zone, as before.
-- RBAC is per Secret. With those three come `MIROIR_API_TOKEN`, `MIROIR_METRICS_TOKEN` and the Prefect server's auth string: the reach of today's `Automation General` copies, plus the metrics token.
+- RBAC is per Secret, so a key is granted alone by giving it its own Secret (`miroir-operator` for `MIROIR_SECRET_KEY`). The general scope gets nothing that opens private data: not the warehouse login, not Miroir's API token. With `prefect-secret` comes the Prefect server's auth string.
 - The general pod reaches the Kubernetes API, which its policy denied; RBAC is what limits it, as for the private pod.
 - The Proton Pass copies of these credentials can then be deleted from `Automation General`.
 - The product's `fnox` credential provider keeps its source-token lines in miroir's `fnox.toml`, read with the machine's Proton Pass session, until the provider is removed (HOMEL-174, then an amendment to miroir's decision 011).
