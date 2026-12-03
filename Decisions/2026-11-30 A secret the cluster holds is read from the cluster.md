@@ -29,7 +29,7 @@ fnox's `kubernetes` provider reads a Secret through the Kubernetes API, with a k
   depends = [{ task = "proton:login", args = ["{{ vars.pass_session | default(value='home-ops') }}"], optional = true }]
   ```
 
-- A pod that runs a repo's tasks gets `get` on the Secrets they read, by name, and nothing more: the general pod on Miroir's three and sento's, through a projected one-hour token shaped like the private pod's and the API opened in its Cilium policy; the private pod on Obsidian's.
+- A pod that runs a repo's tasks gets `get` on the Secrets they read, by name, and nothing more: the general pod on Miroir's three and sento's, through a projected one-hour token shaped like the private pod's and the API opened in its Cilium policy.
 - miroir's operator tasks stay in miroir, now with nothing specific to one machine. The Prefect URL joins `prefect-secret`; the metadata store comes from the CNPG Secret.
 
 | Also considered | Why not |
@@ -47,4 +47,4 @@ fnox's `kubernetes` provider reads a Secret through the Kubernetes API, with a k
 - The Proton Pass copies of these credentials can then be deleted from `Automation General`.
 - The product's `fnox` credential provider keeps its source-token lines in miroir's `fnox.toml`, read with the machine's Proton Pass session, until the provider is removed (HOMEL-174, then an amendment to miroir's decision 011).
 - dotfiles' Proton Pass rule changes: repos depend on `proton:login` optionally and never extend `proton-login`; a secret the cluster holds is not copied into a vault.
-- Every repo that read Proton Pass follows it: miroir, sento, dawarich-regression and obsidian-workspace read their cluster-held keys from the cluster, and home-ops, dawarich-regression and obsidian-workspace log in through the optional dependency. The steps and pull requests are on HOMEL-173.
+- Every repo that read Proton Pass follows it: miroir, sento and dawarich-regression read their cluster-held keys from the cluster, and home-ops and dawarich-regression log in through the optional dependency. The steps and pull requests are on HOMEL-173.
