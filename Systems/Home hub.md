@@ -5,10 +5,10 @@ area: "[[Homelab]]"
 categories:
   - "[[Systems]]"
 hosted: self
-reviewed: 2026-11-24
+reviewed: 2026-12-03
 status:
   - active
-summary: Home automation, on the edge cluster.
+summary: Home automation, on the edge node.
 type:
   - service
 uses:
@@ -22,7 +22,7 @@ Runs the house's automations. It gives the [assistant](Assistant.md) no live sig
 
 ## Where its code is
 
-[home-ops](../Repos/home-ops.md), under `kubernetes/apps/edge/home-automation`. The edge cluster runs as a VM on a Mac with the Zigbee dongle passed through: [hosts/edge-mac](https://github.com/h-wb/home-ops/blob/main/hosts/edge-mac/README.md).
+[home-ops](../Repos/home-ops.md), under `talos/edge`: Home Assistant, the MQTT broker and Zigbee2MQTT are containers on [the edge node](https://github.com/h-wb/home-ops/blob/main/talos/edge/README.md). The node is a VM on a Mac with the Zigbee dongle passed through: [hosts/edge-mac](https://github.com/h-wb/home-ops/blob/main/hosts/edge-mac/README.md).
 
 ## Related
 
