@@ -37,7 +37,7 @@ created: 2026-12-05T17:39
 | Vibe's key on the Paseo pods, a Vibe CLI key on the Vibe plan | Bitwarden `paseo-general` and `paseo-private`, into each pod's env | Vibe |
 | The Anki add-ons' keys on the desktop pod | Bitwarden `neko` and `toolhive`, into `neko-secret` | dotfiles' Anki templates, from the env |
 | Miroir's metadata store, secret key and Prefect login | `postgres-miroir-app`, `miroir-operator` and `prefect-secret` in `automation` | Miroir `fnox.cluster.toml` |
-| Miroir's source credentials | Miroir's own credential store; its `fnox` credential provider still reads Proton Pass until it is removed (HOMEL-174) | Miroir |
+| Miroir's source credentials | Miroir's own credential store; the `fnox` credential provider is removed (h-wb/miroir#92) | Miroir |
 | Sento's qBittorrent login and Prowlarr key | `sento-secret` in `downloads` | Sento `fnox.cluster.toml` |
 | `BWS_ACCESS_TOKEN` | Proton Pass, granted to the home-ops tasks that need it | home-ops `fnox.toml` |
 
