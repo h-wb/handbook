@@ -39,7 +39,7 @@ fnox's `kubernetes` provider reads a Secret through the Kubernetes API, with a k
 - The tasks run where in-cluster names resolve: the Paseo pods. A Mac resolves only the public zone, as before.
 - RBAC is per Secret, so a key is granted alone by giving it its own Secret (`miroir-operator` for `MIROIR_SECRET_KEY`). The general scope gets nothing that opens private data: not the warehouse login, not Miroir's API token. With `prefect-secret` comes the Prefect server's auth string.
 - The general pod reaches the Kubernetes API, which its policy denied; RBAC is what limits it, as for the private pod.
-- The Proton Pass copies of these credentials can then be deleted from `Automation General`.
-- The product's `fnox` credential provider keeps its source-token lines in miroir's `fnox.toml`, read with the machine's Proton Pass session, until the provider is removed (HOMEL-174, then an amendment to miroir's decision 011).
+- The Proton Pass copies of these credentials were deleted from `Automation General`.
+- The product's `fnox` credential provider is removed (miroir's [Credentials without fnox](https://github.com/h-wb/miroir/blob/main/docs/decisions/2026-12-05-no-fnox-credentials.md), deployed 2026-12-05): source credentials are in Miroir's own store or an `env` reference, and their Proton Pass copies are deleted.
 - dotfiles' Proton Pass rule changes: a repo carries no login and names no session, and never extends `proton-login`; a secret the cluster holds is not copied into a vault.
-- Every repo that read Proton Pass follows it: miroir, sento and dawarich-regression read their cluster-held keys from the cluster, and home-ops and dawarich-regression read Proton Pass with the machine's session. The steps and pull requests are on HOMEL-173.
+- Every repo that read Proton Pass follows it: miroir, sento and dawarich-regression read their cluster-held keys from the cluster, and home-ops and dawarich-regression read Proton Pass with the machine's session.
