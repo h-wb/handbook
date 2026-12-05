@@ -41,4 +41,4 @@ created: 2026-12-05T17:39
 | Sento's qBittorrent login and Prowlarr key | `sento-secret` in `downloads` | Sento `fnox.cluster.toml` |
 | `BWS_ACCESS_TOKEN` | Proton Pass, granted to the home-ops tasks that need it | home-ops `fnox.toml` |
 
-- Proton Pass keeps what the cluster does not hold or what is needed before a machine reaches it: home-ops' bootstrap and Talos secrets, `BWS_ACCESS_TOKEN`, dotfiles' SSH hosts, WireGuard, the gateway address, the cluster's domain, the kubeconfig and the Git email, and the Miroir collector's tokens. The items whose values moved can be deleted once their readers are deployed.
+- Proton Pass keeps what the cluster does not hold or what is needed before a machine reaches it: home-ops' bootstrap and Talos secrets, `BWS_ACCESS_TOKEN`, dotfiles' SSH hosts, WireGuard, the gateway address, the cluster's domain, the kubeconfig and the Git email, the Miroir collector's tokens, edge-mac's SSH key, address and sudo password for home-ops, and Dawarich's URL and email for dawarich-regression. The items whose values moved can be deleted once their readers are deployed.
