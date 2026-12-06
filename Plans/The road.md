@@ -20,7 +20,7 @@ Done when the last milestone below is met. Each step is worth having on its own,
 | Milestone | Done when | Stands | The work |
 | --- | --- | --- | --- |
 | 0. Foundation | Scopes, gateways, workshops and an assistant you can talk to | Done | |
-| 1. The record | Every source loads by itself for two weeks without anyone touching it | In progress | HOMEL-2 |
+| 1. The record | Every source loads by itself for two weeks without anyone touching it | In progress: every source loads since 2026-12-06, two weeks to watch | |
 | 2. Look back | You can scrub through a day and search what was on screen, on the phone and the desktop | In progress | HOMEL-1 |
 | 3. The plan | Your recurring things and project blocks are in the calendar, and one task list is reachable by everyone | In progress | HOMEL-45, HOMEL-69 |
 | 4. The right moment | Two weeks of prompts from the assistant, within a daily budget, with a log of which you acted on | Not started | HOMEL-43 |
