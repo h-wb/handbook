@@ -75,10 +75,10 @@ An open loop is something you promised, were asked, or started and did not finis
 ## Today
 
 - The record works: the [warehouse](../Systems/Warehouse.md) receives from devices, apps and services, and its [page in home-ops](https://github.com/h-wb/home-ops/blob/main/kubernetes/apps/main/automation/miroir/README.md) says what it holds. Analysis is deterministic only (spans, sessions, counts).
-- The assistant speaks on a clock: briefing, location review, midday nudge, evening check-in, reminders, weekly review, all delivered to one room, Inbox. Its mechanics: [Hermes](https://github.com/h-wb/home-ops/blob/main/kubernetes/apps/main/llm/hermes/README.md) and [wiring](https://github.com/h-wb/home-ops/blob/main/kubernetes/apps/main/llm/docs/wiring.md#the-assistant).
+- The assistant speaks on a clock: briefing, location review, midday nudge, evening check-in, reminders, weekly review. Each routine goes to its room. Reminders go to Now, the one room that notifies you; a script sends them with no model, at most three a day. The rest go to Daily, and a failed reminder run goes to Homelab. Its mechanics: [Hermes](https://github.com/h-wb/home-ops/blob/main/kubernetes/apps/main/llm/hermes/README.md) and [wiring](https://github.com/h-wb/home-ops/blob/main/kubernetes/apps/main/llm/docs/wiring.md#the-assistant).
 - It counts how often a task was postponed and asks "drop, shrink or block time" on the third slip.
 - Collectors report every run; three alerts watch them. The routine that would turn alerts into messages exists but is switched off.
-- None of the tools above exists. Its gateway lists the dashboard server's tools, which could query the warehouse free-form; nothing in its instructions does.
+- `now` is a skill of the assistant, not a gateway tool: from its location, calendar, task and workshop tools it says where you are, the next event, what is open, and which agent waits for you. It cannot say what is on the screen (HOMEL-195). None of the other tools exists. Its gateway lists the dashboard server's tools, which could query the warehouse free-form; nothing in its instructions does.
 
 ## The work
 
