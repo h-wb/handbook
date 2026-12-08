@@ -23,6 +23,12 @@ The one list of what is to do for the build, shared with agents. Today it is Orb
 
 Personal tasks are not on it, and nothing private is written there.
 
+## Pilot: one outcome in OpenTodo
+
+Until 2026-12-22, `HOMEL-43` and its steps live in a `Build` workspace of the task service, OpenTodo, to see whether the board belongs there: one app for the owner's steps and life, and the Homelab time counted on the same timer. Agents reach it as a separate OpenTodo account that is a member of that workspace only; the private gateways list its read tools only. The assistant's own token sees Build too, so there "never writes the board" is an instruction, not a token. Steps keep their number in the title (`HOMEL-47 · …`) so pull requests still name them. How agents use it: the `board` skill in [skills](https://github.com/h-wb/skills).
+
+The pilot answers: do agents work it without friction, do pull request references hold, does the briefing show the owner's steps, did private text land in Build, was Orbit missed. Then every outcome moves, or HOMEL-43 goes back.
+
 ## A task is an outcome
 
 - The title says what will be true, starting with a verb.
