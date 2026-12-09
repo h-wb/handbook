@@ -2,7 +2,7 @@
 area: "[[Homelab]]"
 categories:
   - "[[Decisions]]"
-summary: The assistant's rooms differ by how much they may interrupt, not by topic, so muting per room does the work.
+summary: The assistant's rooms differed by how much they may interrupt, not by topic; superseded on 2026-12-09 by one channel that buzzes, the Hermex bot chat.
 topics:
   - "[[Assistant]]"
   - "[[Messaging app]]"
@@ -10,6 +10,8 @@ created: 2026-11-24T15:30
 ---
 
 # Rooms are split by how much they may interrupt
+
+Superseded on 2026-12-09 by [One channel buzzes, the Hermex bot chat](2026-12-09%20One%20channel%20buzzes%2C%20the%20Hermex%20bot%20chat.md).
 
 ## Context
 
