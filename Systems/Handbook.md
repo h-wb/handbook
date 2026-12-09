@@ -38,7 +38,7 @@ A replaced or dropped page moves to `Archives/`, with `superseded_by` when anoth
 
 ## Roles and aliases
 
-A system page is named for the role, and the product that fills it today is an alias: [Board](Board.md) is also known as Orbit. Other pages say "the board" and link to that page. When the product changes, one page changes.
+A system page is named for the role, and the product that fills it today is an alias: [Board](Board.md) is also known as OpenTodo. Other pages say "the board" and link to that page. When the product changes, one page changes.
 
 Systems and repos are different things: a system is a role, a repo is where code lives, and one system can span several repos. Each repo has one page in [Repos](../Repos/), and that page is the only place that describes it. It names the systems it serves in `topics`, so each system page lists its repos by itself. Adding a repo is adding one page.
 

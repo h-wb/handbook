@@ -2,13 +2,15 @@
 area: "[[Homelab]]"
 categories:
   - "[[Decisions]]"
-summary: A trial of Orbit, self-hosted, as the build board shared with agents, judged on 2026-12-08.
+summary: A trial of Orbit, self-hosted, as the build board shared with agents, judged on 2026-12-08; superseded on 2026-12-09 by OpenTodo.
 topics:
   - "[[Board]]"
 created: 2026-11-24T21:00
 ---
 
 # Orbit holds the build board
+
+Superseded on 2026-12-09 by [OpenTodo holds the build board](2026-12-09%20OpenTodo%20holds%20the%20build%20board.md).
 
 ## Context
 

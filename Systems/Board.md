@@ -1,11 +1,11 @@
 ---
 aliases:
-  - Orbit
+  - OpenTodo
 area: "[[Homelab]]"
 categories:
   - "[[Systems]]"
 hosted: self
-reviewed: 2026-11-24
+reviewed: 2026-12-09
 status:
   - active
 summary: Where the build's tasks live, what a task is, and how ownership and readiness are shown.
@@ -19,7 +19,7 @@ created: 2026-11-24T21:00
 
 # Board
 
-The one list of what is to do for the build, shared with agents. Today it is Orbit, self-hosted, project Homelab: tasks are `HOMEL-<n>`. Agents reach it through the tool gateway. The private side, the [assistant](Assistant.md) and the private workshop, reads it and never writes it: its gateways list the board's read-only task tools only. On trial until 2026-12-08: [decision](../Decisions/2026-11-24%20Orbit%20holds%20the%20build%20board.md). Its setup and what to keep to restore it: [orbit/README.md](https://github.com/h-wb/home-ops/blob/main/kubernetes/apps/main/default/orbit/README.md) in [home-ops](../Repos/home-ops.md).
+The one list of what is to do for the build, shared with agents. It is OpenTodo's `Build` workspace, self-hosted: a project per outcome under the parent project `Build board`, each titled `HOMEL-<n> · <title>`, and each step a task titled the same way. Agents reach it through the tool gateway as a separate build account, a member of the board's projects only, so they never see personal tasks. The private side, the [assistant](Assistant.md) and the private workshop, reads it and never writes it: its gateways list the board's read tools only. Why: [decision](../Decisions/2026-12-09%20OpenTodo%20holds%20the%20build%20board.md). Its setup and what to keep to restore it: [opentodo/README.md](https://github.com/h-wb/home-ops/blob/main/kubernetes/apps/main/default/opentodo/README.md) in [home-ops](../Repos/home-ops.md). Orbit held the board until 2026-12-09; its tasks there only point here.
 
 Personal tasks are not on it, and nothing private is written there.
 
@@ -27,7 +27,8 @@ Personal tasks are not on it, and nothing private is written there.
 
 - The title says what will be true, starting with a verb.
 - The description starts with "Done when:" and lists its pull requests.
-- Its steps are sub-issues, one level only.
+- An outcome is a project; its steps are tasks, and a step's own steps are its subtasks.
+- A new step takes its outcome's `HOMEL-<n>` in its title, as OpenTodo has no running numbers. A new outcome's project is created or shared by you: one the build account creates is shared with nobody.
 
 ## Who and when
 
@@ -35,15 +36,16 @@ Personal tasks are not on it, and nothing private is written there.
 | --- | --- |
 | Assigned to you | Your step. Its description starts with "Your step", which is how the assistant's briefing finds it |
 | Not assigned | An agent's step |
-| Todo | Can be done now |
-| Backlog | Waiting on an earlier step, or parked |
-| In Progress | Being worked on. At most three outcomes |
+| Section Todo | Can be done now |
+| Section Backlog | Waiting on an earlier step, or parked |
+| Section In progress | Being worked on. At most three outcomes |
+| Section Done | Finished; the task is also completed |
 
 Whoever finishes a step moves the next one to Todo.
 
 ## Labels
 
-Six, for what the parent, the assignee and the status do not show. A task carries every label that applies; a parent shows what it serves, so it is never a label.
+Six, for what the project, the assignee and the section do not show. A task carries every label that applies; its project shows what it serves, so that is never a label.
 
 | Label | Means |
 | --- | --- |
