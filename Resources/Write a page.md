@@ -29,7 +29,7 @@ The same keys as the vault, written the same way, in alphabetical order with `cr
 ```yaml
 ---
 aliases:
-  - Orbit
+  - OpenTodo
 area: "[[Homelab]]"
 categories:
   - "[[Systems]]"
