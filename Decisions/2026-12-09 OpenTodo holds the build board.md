@@ -20,7 +20,7 @@ Orbit's trial ran until 2026-12-08. Meanwhile the personal tasks moved to OpenTo
 
 The whole board moves to OpenTodo's `Build` workspace, ending the pilot early: [the board](../Systems/Board.md). It moved sorted and pruned, not copied: what was done, overtaken or a duplicate was closed in Orbit with a line saying why.
 
-- A project per outcome, `HOMEL-<n> · <title>`, under a parent project `Build board`; each step a task titled the same way; the section is the status.
+- Under a parent project `Build board`, a project per outcome named by what will be true, and areas for what never finishes (upkeep, the warehouse, ideas); each step a task titled `<n> · <title>`, written `HOMEL-<n>` everywhere else; the section is the status.
 - Agents reach it as a separate build account that is a member of the board's projects only, so it never sees the owner's personal tasks. The general gateway lists all its tools; the private gateways list its read tools only.
 - The assistant's own OpenTodo token sees every workspace, Build included, so its rule never to write the board is an instruction, not a token.
 - Orbit leaves every gateway. Its app stays deployed, read-only, until the owner says it goes; its tasks point to Build.
@@ -28,5 +28,5 @@ The whole board moves to OpenTodo's `Build` workspace, ending the pilot early: [
 ## Consequences
 
 - A project the build account creates is shared with nobody. A new outcome's project is created or shared by the owner.
-- OpenTodo has no running task numbers: a new step takes its outcome's number in its title instead.
+- OpenTodo has no running task numbers: the note of `Build board` holds the next one, and whoever creates a task raises it.
 - Tasks cannot move between projects that are shared differently, so every outcome project is shared the same way.
