@@ -11,6 +11,8 @@ created: 2026-11-24T15:30
 
 # The assistant is reached on Matrix, on our own homeserver
 
+Hermes's Matrix integration is now disabled. See the [current messaging setup](../Systems/Messaging%20app.md).
+
 ## Context
 
 On 2026-11-09 the [assistant](../Systems/Assistant.md) was to be reached through a messaging app; on 2026-11-10 the choice was Telegram and iMessage. Telegram's bot chats are not end-to-end encrypted, so its servers could read them. iMessage needed a second Apple ID and an always-awake Mac.
