@@ -17,4 +17,4 @@ The skills agents share, one folder `skills/<name>/SKILL.md` each, in the Agent 
 
 Agents start with its [AGENTS.md](https://github.com/h-wb/skills/blob/main/AGENTS.md). Its [README.md](https://github.com/h-wb/skills/blob/main/README.md) lists the skills and groups and says how each harness reads them, including a plugin install for a machine without dotfiles.
 
-The machines and the workshop pods take their groups through [dotfiles](dotfiles.md), which follows `main`; the assistant takes its own through a sync job in [home-ops](home-ops.md), at a pinned commit.
+The machines and workshop pods take their groups through [dotfiles](dotfiles.md), which follows `main`. The assistant reads the three core skills from a ConfigMap that Flux builds from pinned files in [home-ops](home-ops.md).
