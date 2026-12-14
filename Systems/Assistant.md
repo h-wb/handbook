@@ -38,7 +38,7 @@ The assistant you reach through [messaging](Messaging%20app.md). Today it is Her
 
 ## Where its code is
 
-Its standing instructions and its routines are in [home-ops](../Repos/home-ops.md), under `kubernetes/apps/main/llm/hermes`. A routine is a folder there. The mechanics are documented there: deployment, Matrix and credentials in [hermes/README.md](https://github.com/h-wb/home-ops/blob/main/kubernetes/apps/main/llm/hermes/README.md), how it connects in [docs/wiring.md](https://github.com/h-wb/home-ops/blob/main/kubernetes/apps/main/llm/docs/wiring.md#the-assistant), how work moves through it in [docs/flows.md](https://github.com/h-wb/home-ops/blob/main/kubernetes/apps/main/llm/docs/flows.md), routines in [README.md](https://github.com/h-wb/home-ops/blob/main/kubernetes/apps/main/llm/README.md#routines).
+Its standing instructions, routines and schedules live on its data volume. [home-ops](../Repos/home-ops.md) documents the deployment, Vory Bot Chat and credentials in [hermes/README.md](https://github.com/h-wb/home-ops/blob/main/kubernetes/apps/main/llm/hermes/README.md), how it connects in [docs/wiring.md](https://github.com/h-wb/home-ops/blob/main/kubernetes/apps/main/llm/docs/wiring.md#the-assistant), how work moves through it in [docs/flows.md](https://github.com/h-wb/home-ops/blob/main/kubernetes/apps/main/llm/docs/flows.md), and what it runs in [routines](https://github.com/h-wb/home-ops/blob/main/kubernetes/apps/main/llm/README.md#routines).
 
 ## Related
 

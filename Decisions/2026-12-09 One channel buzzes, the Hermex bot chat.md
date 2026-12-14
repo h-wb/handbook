@@ -11,6 +11,8 @@ created: 2026-12-09T21:00
 
 # One channel buzzes, the Hermex bot chat
 
+Vory has since replaced Hermex, and Hermes's Matrix integration is disabled. See the [current messaging setup](../Systems/Messaging%20app.md).
+
 Supersedes [Rooms are split by how much they may interrupt](2026-11-19%20Rooms%20are%20split%20by%20how%20much%20they%20may%20interrupt.md).
 
 ## Context
