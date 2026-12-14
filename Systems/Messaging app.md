@@ -18,7 +18,7 @@ created: 2026-11-24T22:00
 
 # Messaging app
 
-Talk to the [assistant](Assistant.md) in Vory or the web dashboard. Scheduled messages arrive in Vory's Bot Chat. Both clients connect to Hermes over the LAN or tailnet. Hermes's Matrix integration is off. The Continuwuity homeserver is offline, with its deployment files, data volume and backups retained.
+Talk to the [assistant](Assistant.md) in Vory or the web dashboard. Scheduled messages arrive in Vory's Bot Chat. Both clients connect to Hermes over the LAN or tailnet. Hermes's Matrix integration is off. Continuwuity is offline; its deployment files and NAS backups are kept so it can be restored.
 
 ## Where its code is
 
