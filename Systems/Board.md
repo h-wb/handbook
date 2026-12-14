@@ -36,6 +36,7 @@ Personal tasks are not on it, and nothing private is written there.
 | --- | --- |
 | Assigned to you | Your step. Its description starts with "Your step", which is how the assistant's briefing finds it |
 | Not assigned | An agent's step |
+| Assigned to the build account | An agent works on it now: assigning it starts a chat in the general workshop's Board workspace, which hands the step back to you when it needs you ([flow I](https://github.com/h-wb/home-ops/blob/main/kubernetes/apps/main/llm/docs/flows.md#i-a-task-handed-to-an-agent-from-opentodo)) |
 | Section Todo | Can be done now |
 | Section Backlog | Waiting on an earlier step, or parked |
 | Section In progress | Being worked on. At most three outcomes |
